@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe6f0, #fff0f5, #fce4ec);
+      background-size: 300% 300%;
+      animation: gradientMove 10s ease infinite;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 600px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #444;
+      line-height: 1.8;
+    }
+
+    .flowers {
+      font-size: 2rem;
+      margin: 20px 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .lily {
+      position: absolute;
+      bottom: -50px;
+      font-size: 26px;
+      animation: floatUp 10s linear infinite;
+      opacity: 0.9;
+    }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      color: #d81b60;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="questionBox">
+    <h1>Hey Beautiful ❤️</h1>
+    <p id="questionText">Do you love Khalid? 🥺❤️</p>
+    <div style="margin-top:20px;">
+      <button onclick="nextQuestion(true)" style="padding:12px 25px; margin:10px; border:none; border-radius:12px; background:#e91e63; color:white; font-size:1rem; cursor:pointer;">Yes ❤️</button>
+      <button onclick="nextQuestion(false)" style="padding:12px 25px; margin:10px; border:none; border-radius:12px; background:#f8bbd0; color:#333; font-size:1rem; cursor:pointer;">No 😅</button>
+    </div>
+  </div>
+
+  <div class="container" id="loveLetter" style="display:none;">
+    <h1>To My Beautiful Girl ❤️</h1>
+
+    <div class="flowers">🪷 🪷 🌸 🪷 🌸</div>
+
+    <p>
+      Hey Ruweyda 😌❤️<br><br>
+      So… I wasn’t even planning to write all this, but here we are 😂<br><br>
+      You somehow stay on my mind more than you should… kinda suspicious if you ask me 😏
+      And yeah, your smile? Dangerous. Should probably come with a warning sign.<br><br>
+
+      I won’t say too much… don’t want your head getting big 💀
+      But but talking to  you? Yeah… it’s different. In a good way.<br><br>
+
+      Anyway, don’t overthink it… just know you’re kinda special (just a little) 😌💖
+    </p>
+
+    <div class="signature">
+      Forever Yours ❤️
+    </div>
+  </div>
+
+  <script>
+    let step = 1;
+
+    function nextQuestion(answer) {
+      const questionText = document.getElementById('questionText');
+
+      if (!answer) {
+        questionText.innerHTML = "Wrong answer 😏 Try again... Do you love Khalid? ❤️";
+        return;
+      }
+
+      if (step === 1) {
+        questionText.innerHTML = "Would you like to go on a date with Khalid? 🌹💕";
+        step = 2;
+      } else {
+        document.getElementById('questionBox').style.display = 'none';
+        document.getElementById('loveLetter').style.display = 'block';
+      }
+    }
+
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      const emojis = ['❤️', '💖', '💕', '💘', '🪷', '🌸', '✨'];
+      heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 500);
+
+    function createLily() {
+      const lily = document.createElement('div');
+      lily.classList.add('lily');
+      const flowers = ['🪷','🌸'];
+      lily.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+      lily.style.left = Math.random() * window.innerWidth + 'px';
+      lily.style.animationDuration = (Math.random() * 4 + 6) + 's';
+      lily.style.fontSize = (Math.random() * 25 + 20) + 'px';
+      document.body.appendChild(lily);
+
+      setTimeout(() => {
+        lily.remove();
+      }, 10000);
+    }
+
+    setInterval(createLily, 800);
+  </script>
+
+</body>
+</html>
